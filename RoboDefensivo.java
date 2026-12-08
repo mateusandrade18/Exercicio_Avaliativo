@@ -11,6 +11,7 @@ public class RoboDefensivo extends Robo {
 
     @Override
     public int reduzirDano(int dano) {
+
         dano -= 3;
 
         if (dano < 2) {

@@ -11,18 +11,23 @@ public abstract class Robo {
     private int pontos;
 
     public Robo(int codigo, String nome, int ataque, int defesa) {
+
         if (codigo <= 0) {
             throw new IllegalArgumentException("O código deve ser positivo.");
         }
+
         if (nome == null || nome.trim().isEmpty()) {
             throw new IllegalArgumentException("O nome não pode ser vazio.");
         }
+
         if (ataque < 10 || ataque > 30) {
             throw new IllegalArgumentException("O ataque deve estar entre 10 e 30.");
         }
+
         if (defesa < 0 || defesa > 20) {
             throw new IllegalArgumentException("A defesa deve estar entre 0 e 20.");
         }
+
         this.codigo = codigo;
         this.nome = nome.trim();
         this.ataque = ataque;
@@ -34,15 +39,59 @@ public abstract class Robo {
         this.pontos = 0;
     }
 
-    public int getCodigo() { return codigo; }
-    public String getNome() { return nome; }
-    public int getAtaque() { return ataque; }
-    public int getDefesa() { return defesa; }
-    public int getEnergia() { return energia; }
-    public int getVitorias() { return vitorias; }
-    public int getDerrotas() { return derrotas; }
-    public int getEmpates() { return empates; }
-    public int getPontos() { return pontos; }
+    // Recupera os atributos armazenados no banco
+    public void restaurarEstado(int energia, int vitorias,
+            int derrotas, int empates, int pontos) {
+
+        if (energia < 0 || energia > 100 ||
+            vitorias < 0 || derrotas < 0 ||
+            empates < 0 || pontos < 0) {
+
+            throw new IllegalArgumentException("Estado inválido.");
+        }
+
+        this.energia = energia;
+        this.vitorias = vitorias;
+        this.derrotas = derrotas;
+        this.empates = empates;
+        this.pontos = pontos;
+    }
+
+    public int getCodigo() {
+        return codigo;
+    }
+
+    public String getNome() {
+        return nome;
+    }
+
+    public int getAtaque() {
+        return ataque;
+    }
+
+    public int getDefesa() {
+        return defesa;
+    }
+
+    public int getEnergia() {
+        return energia;
+    }
+
+    public int getVitorias() {
+        return vitorias;
+    }
+
+    public int getDerrotas() {
+        return derrotas;
+    }
+
+    public int getEmpates() {
+        return empates;
+    }
+
+    public int getPontos() {
+        return pontos;
+    }
 
     public boolean estaDisponivel() {
         return energia >= 30;
@@ -53,14 +102,18 @@ public abstract class Robo {
     }
 
     public double calcularAproveitamento() {
+
         if (getTotalCombates() == 0) {
             return 0;
         }
+
         return (double) vitorias / getTotalCombates() * 100;
     }
 
     public void receberDano(int dano) {
+
         energia -= dano;
+
         if (energia < 0) {
             energia = 0;
         }
@@ -85,31 +138,36 @@ public abstract class Robo {
     }
 
     public void recuperarEnergia(int quantidade) {
+
         if (quantidade <= 0) {
-            throw new IllegalArgumentException("A quantidade deve ser um número positivo.");
+            throw new IllegalArgumentException(
+                "A quantidade deve ser um número positivo.");
         }
+
         if (quantidade % 10 != 0) {
-            throw new IllegalArgumentException("A quantidade deve ser múltiplo de 10.");
+            throw new IllegalArgumentException(
+                "A quantidade deve ser múltiplo de 10.");
         }
+
         int custo = quantidade / 10;
+
         if (custo > pontos) {
             throw new IllegalArgumentException(
-                "Pontos insuficientes. Custo: " + custo + " ponto(s), disponível: " + pontos + ".");
+                "Pontos insuficientes. Custo: " + custo
+                + " ponto(s), disponível: " + pontos + ".");
         }
-        if (energia + quantidade > 100) {
+
+        if (quantidade > 100 - energia) {
             throw new IllegalArgumentException(
-                "A energia final não pode ultrapassar 100. Energia atual: " + energia + ".");
+                "A energia final não pode ultrapassar 100. Energia atual: "
+                + energia + ".");
         }
 
         pontos -= custo;
         energia += quantidade;
     }
 
-   
-
-    public String getTipo() {
-        return "Robô";
-    }
+    public abstract String getTipo();
 
     public int calcularAtaque() {
         return ataque;
@@ -118,5 +176,4 @@ public abstract class Robo {
     public int reduzirDano(int dano) {
         return dano;
     }
-
 }
